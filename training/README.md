@@ -46,3 +46,5 @@ Output: `flash_dit_lora.safetensors`, per-step `metrics.jsonl`, and `receipt.jso
 ```
 
 The local tests use synthesized non-musical clicks for FFmpeg preprocessing and a mock for the heavy encoder. The fitter test uses the upstream FlowText2Music forward with a tiny test backbone and exercises real backward/update, safetensors export and the official Flash DiT adapter loader. Passing these checks does not establish full-weight encoding, full-weight fit throughput on DevRig, convergence, or adapted audio playback.
+
+A separate DevRig end-to-end CPU smoke used the full pinned Flash weights, not the toy backbone: two distinct 2-second synthetic foley clips encoded to native latents/tokens, one real optimizer step on two final-block projections, a held-out loss measurement, and a 262,784-byte adapter accepted by the stock loader with both exact full-checkpoint tensor shapes. This proves the pipeline runs on this CPU. It does not establish useful genre transfer, sustained training speed, or audible adapter behavior.
